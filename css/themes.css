@@ -1,0 +1,160 @@
+/* =========================================================
+   Theme Tokens — Light & Dark Mode
+   ========================================================= */
+
+/* --- Light Mode (default) --- */
+[data-theme="light"],
+:root {
+  /* Backgrounds */
+  --bg-page:              #f0f4f8;
+  --bg-surface:           #ffffff;
+  --bg-surface-raised:    #ffffff;
+  --bg-surface-overlay:   rgba(255, 255, 255, 0.95);
+  --bg-muted:             #f1f5f9;
+  --bg-subtle:            #e8f0fe;
+  --bg-input:             #ffffff;
+  --bg-header:            rgba(255, 255, 255, 0.92);
+  --bg-header-border:     rgba(226, 232, 240, 0.8);
+
+  /* Hero */
+  --bg-hero:              var(--gradient-hero);
+  --hero-overlay:         rgba(0, 0, 0, 0.15);
+
+  /* Text */
+  --text-primary:         #0f172a;
+  --text-secondary:       #334155;
+  --text-muted:           #64748b;
+  --text-placeholder:     #94a3b8;
+  --text-on-brand:        #ffffff;
+  --text-on-dark:         #ffffff;
+  --text-link:            var(--color-brand-primary);
+
+  /* Borders */
+  --border-default:       #e2e8f0;
+  --border-muted:         #f1f5f9;
+  --border-strong:        #cbd5e1;
+  --border-brand:         var(--color-brand-primary);
+  --border-focus:         var(--color-brand-primary);
+
+  /* Cards */
+  --card-bg:              #ffffff;
+  --card-border:          rgba(226, 232, 240, 0.6);
+  --card-shadow:          0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --card-shadow-hover:    0 12px 32px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(26, 115, 232, 0.1);
+  --card-bg-hover:        #ffffff;
+
+  /* Badges */
+  --badge-lab-bg:         #e3f2fd;
+  --badge-lab-text:       #1565c0;
+  --badge-lab-border:     #bbdefb;
+  --badge-course-bg:      #e8f5e9;
+  --badge-course-text:    #2e7d32;
+  --badge-course-border:  #c8e6c9;
+
+  /* Search */
+  --search-bg:            rgba(255, 255, 255, 0.15);
+  --search-border:        rgba(255, 255, 255, 0.3);
+  --search-text:          #ffffff;
+  --search-placeholder:   rgba(255, 255, 255, 0.7);
+  --search-focus-bg:      rgba(255, 255, 255, 0.22);
+
+  /* Filter chips */
+  --chip-bg:              #ffffff;
+  --chip-text:            #475569;
+  --chip-border:          #e2e8f0;
+  --chip-bg-active:       var(--color-brand-primary);
+  --chip-text-active:     #ffffff;
+  --chip-border-active:   var(--color-brand-primary);
+
+  /* Icon button */
+  --icon-btn-bg:          #f1f5f9;
+  --icon-btn-hover-bg:    #e2e8f0;
+  --icon-btn-text:        #475569;
+
+  /* Scrollbar */
+  --scrollbar-track:      #f1f5f9;
+  --scrollbar-thumb:      #cbd5e1;
+  --scrollbar-thumb-hover:#94a3b8;
+
+  /* Misc */
+  --divider:              #e2e8f0;
+  --focus-ring:           0 0 0 3px rgba(26, 115, 232, 0.3);
+}
+
+/* --- Dark Mode --- */
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg-page:              #0b1120;
+  --bg-surface:           #131d2e;
+  --bg-surface-raised:    #1a2740;
+  --bg-surface-overlay:   rgba(19, 29, 46, 0.97);
+  --bg-muted:             #1a2740;
+  --bg-subtle:            rgba(26, 115, 232, 0.12);
+  --bg-input:             #1a2740;
+  --bg-header:            rgba(11, 17, 32, 0.95);
+  --bg-header-border:     rgba(255, 255, 255, 0.07);
+
+  /* Hero */
+  --bg-hero:              linear-gradient(160deg, #060e1c 0%, #0d1b35 50%, #0e2457 100%);
+  --hero-overlay:         rgba(0, 0, 0, 0.3);
+
+  /* Text */
+  --text-primary:         #e2e8f0;
+  --text-secondary:       #94a3b8;
+  --text-muted:           #64748b;
+  --text-placeholder:     #475569;
+  --text-on-brand:        #ffffff;
+  --text-on-dark:         #ffffff;
+  --text-link:            #60a5fa;
+
+  /* Borders */
+  --border-default:       rgba(255, 255, 255, 0.08);
+  --border-muted:         rgba(255, 255, 255, 0.04);
+  --border-strong:        rgba(255, 255, 255, 0.15);
+  --border-brand:         #4285f4;
+  --border-focus:         #4285f4;
+
+  /* Cards */
+  --card-bg:              #131d2e;
+  --card-border:          rgba(255, 255, 255, 0.07);
+  --card-shadow:          0 2px 8px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --card-shadow-hover:    0 12px 32px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(26, 115, 232, 0.2);
+  --card-bg-hover:        #1a2740;
+
+  /* Badges */
+  --badge-lab-bg:         rgba(21, 101, 192, 0.2);
+  --badge-lab-text:       #90caf9;
+  --badge-lab-border:     rgba(144, 202, 249, 0.2);
+  --badge-course-bg:      rgba(46, 125, 50, 0.2);
+  --badge-course-text:    #a5d6a7;
+  --badge-course-border:  rgba(165, 214, 167, 0.2);
+
+  /* Search */
+  --search-bg:            rgba(255, 255, 255, 0.06);
+  --search-border:        rgba(255, 255, 255, 0.12);
+  --search-text:          #e2e8f0;
+  --search-placeholder:   rgba(255, 255, 255, 0.45);
+  --search-focus-bg:      rgba(255, 255, 255, 0.1);
+
+  /* Filter chips */
+  --chip-bg:              #1a2740;
+  --chip-text:            #94a3b8;
+  --chip-border:          rgba(255, 255, 255, 0.08);
+  --chip-bg-active:       var(--color-brand-primary);
+  --chip-text-active:     #ffffff;
+  --chip-border-active:   var(--color-brand-primary);
+
+  /* Icon button */
+  --icon-btn-bg:          rgba(255, 255, 255, 0.07);
+  --icon-btn-hover-bg:    rgba(255, 255, 255, 0.12);
+  --icon-btn-text:        #94a3b8;
+
+  /* Scrollbar */
+  --scrollbar-track:      #0b1120;
+  --scrollbar-thumb:      #1e3a5f;
+  --scrollbar-thumb-hover:#2d5586;
+
+  /* Misc */
+  --divider:              rgba(255, 255, 255, 0.07);
+  --focus-ring:           0 0 0 3px rgba(66, 133, 244, 0.4);
+}

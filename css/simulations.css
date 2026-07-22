@@ -1,0 +1,371 @@
+/* =========================================================
+   Simulations Page Styles
+   ========================================================= */
+
+/* ── Page layout ────────────────────────────────────────── */
+.sim-page { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── Hero ───────────────────────────────────────────────── */
+.sim-hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-16) 0 var(--space-12);
+  background: linear-gradient(135deg, #060d1f 0%, #0a1628 40%, #0d1f45 70%, #0a2a6e 100%);
+  background-size: 300% 300%;
+  animation: hero-bg-shift 18s ease infinite;
+}
+
+/* ── Light mode override ── */
+[data-theme="light"] .sim-hero {
+  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 30%, #1a73e8 60%, #1e88e5 80%, #42a5f5 100%);
+  background-size: 300% 300%;
+  animation: hero-bg-shift 18s ease infinite;
+}
+
+/* dot-grid overlay — same as main hero */
+.sim-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  animation: grid-pan 40s linear infinite;
+  mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 40%, transparent 100%);
+}
+
+.sim-hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.sim-hero-orb-1 {
+  width: 500px; height: 500px; top: -180px; left: -100px;
+  background: radial-gradient(circle, rgba(251,188,4,0.2) 0%, transparent 70%);
+  animation: orb-float-1 12s ease-in-out infinite;
+}
+.sim-hero-orb-2 {
+  width: 400px; height: 400px; top: -80px; right: -80px;
+  background: radial-gradient(circle, rgba(26,115,232,0.25) 0%, transparent 70%);
+  animation: orb-float-2 15s ease-in-out infinite;
+}
+
+[data-theme="light"] .sim-hero {
+  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 30%, #1a73e8 60%, #42a5f5 100%);
+  background-size: 300% 300%;
+  animation: hero-bg-shift 18s ease infinite;
+}
+
+.sim-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-6);
+}
+
+.sim-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background: rgba(251,188,4,0.15);
+  border: 1px solid rgba(251,188,4,0.4);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: #fbbf24;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.sim-hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: var(--font-weight-bold);
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  max-width: 700px;
+}
+
+.sim-hero-accent {
+  background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 50%, #fde68a 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-text 4s linear infinite;
+}
+
+.sim-hero-sub {
+  font-size: var(--font-size-md);
+  color: rgba(255,255,255,0.65);
+  line-height: var(--line-height-relaxed);
+  max-width: 500px;
+}
+
+/* Progress ring area */
+.sim-hero-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-5) var(--space-8);
+  backdrop-filter: blur(12px);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.sim-progress-score {
+  text-align: center;
+}
+
+.sim-score-big {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: #fbbf24;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.sim-score-label {
+  font-size: var(--font-size-xs);
+  color: rgba(255,255,255,0.55);
+  margin-top: var(--space-1);
+  font-weight: var(--font-weight-medium);
+}
+
+.sim-progress-bar-wrap { flex: 1; min-width: 200px; }
+
+.sim-progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-xs);
+  color: rgba(255,255,255,0.55);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-2);
+}
+
+.sim-progress-pct { color: #fbbf24; font-weight: var(--font-weight-bold); }
+
+.sim-progress-track {
+  height: 8px;
+  background: rgba(255,255,255,0.12);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.sim-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  border-radius: var(--radius-full);
+  transition: width 600ms ease;
+  width: 0%;
+}
+
+/* ── Filter row ─────────────────────────────────────────── */
+.sim-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6) 0 var(--space-4);
+  flex-wrap: wrap;
+}
+
+.sim-results {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.sim-results strong { color: var(--text-primary); font-weight: var(--font-weight-semibold); }
+
+.sim-filter-chips {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* ── Grid ───────────────────────────────────────────────── */
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-5);
+  padding-bottom: var(--space-16);
+}
+
+/* ── Simulation Card ────────────────────────────────────── */
+.scard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-slow), box-shadow var(--transition-slow), border-color var(--transition-slow);
+  animation: card-enter var(--transition-slow) ease both;
+  animation-delay: calc(var(--card-index, 0) * 50ms);
+  overflow: hidden;
+}
+
+/* Gold top stripe on hover */
+.scard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #fbbc04, #f59e0b);
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.scard:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.14), 0 4px 16px rgba(251,188,4,0.12);
+  border-color: rgba(251,188,4,0.3);
+}
+
+.scard:hover::before { opacity: 1; }
+
+/* Done state — green stripe always visible */
+.scard--done::before {
+  opacity: 1;
+  background: linear-gradient(90deg, #34a853, #22c55e);
+}
+
+.scard--done {
+  border-color: rgba(52,168,83,0.25);
+  background: var(--card-bg);
+}
+
+/* Card head */
+.scard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.scard-num {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-placeholder);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Status flag — the key visual indicator */
+.scard-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.02em;
+}
+
+.scard-flag--done {
+  background: rgba(52,168,83,0.14);
+  color: #2e7d32;
+  border: 1px solid rgba(52,168,83,0.3);
+}
+
+[data-theme="dark"] .scard-flag--done {
+  background: rgba(52,168,83,0.15);
+  color: #86efac;
+  border-color: rgba(52,168,83,0.3);
+}
+
+.scard-flag--pending {
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  border: 1px solid var(--border-default);
+}
+
+/* Card body */
+.scard-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--line-height-snug);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-2);
+  transition: color var(--transition-fast);
+}
+
+.scard:hover .scard-title { color: var(--color-brand-primary); }
+
+.scard-topics {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  line-height: var(--line-height-relaxed);
+  flex: 1;
+  margin-bottom: var(--space-5);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Card footer */
+.scard-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--divider);
+  margin-top: auto;
+}
+
+.scard-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.scard-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-bounce);
+}
+
+.scard:hover .scard-arrow {
+  background: var(--color-brand-primary);
+  color: #fff;
+  transform: translateX(3px);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sim-hero { padding: var(--space-12) 0 var(--space-8); }
+  .sim-hero-title { font-size: clamp(1.75rem, 7vw, 2.5rem); }
+  .sim-hero-progress { flex-direction: column; gap: var(--space-4); padding: var(--space-4); }
+  .sim-progress-bar-wrap { min-width: 100%; }
+  .sim-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+}

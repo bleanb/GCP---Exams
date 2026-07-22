@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ACE Certification Simulation: ACE Simulation — Questions 21–30" />
+  <title>ACE Simulation — Questions 21–30 — GCP Practice Exams</title>
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/main.css" />
+  <link rel="stylesheet" href="../../css/exam.css" />
+  <script>
+    (function () {
+      var s = localStorage.getItem('gcp-exams-theme');
+      var p = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', s || p);
+    }());
+  </script>
+</head>
+<body class="exam-page">
+
+    <header class="site-header" role="banner">
+    <div class="container header-inner">
+
+      <a href="../../index.html" class="site-logo" aria-label="GCP Practice Exams — Home">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#4285F4" d="M30.2 14.1L24 3.8l-6.2 10.3H14L24 3l10 11.1z"/>
+            <path fill="#EA4335" d="M38.2 29.9L44.3 19H37l-6.2 10.9z"/>
+            <path fill="#FBBC05" d="M9.8 29.9H3.7L9.8 19h6.4z"/>
+            <path fill="#34A853" d="M24 44.2l-6.2-10.3H9.8L24 44.2z"/>
+            <path fill="#4285F4" d="M38.2 29.9L24 44.2l6.2-10.3h7.8z"/>
+            <path fill="#EA4335" d="M44.3 19L38.2 29.9 32 19z"/>
+            <path fill="#FBBC05" d="M3.7 19l6.1 10.9L16 19z"/>
+            <path fill="#34A853" d="M17.8 14.1L24 3.8l6.2 10.3z"/>
+            <circle fill="#fff" cx="24" cy="24" r="7"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Associate Cloud Engineer</span>
+          <span class="logo-subtitle">Practice Exams</span>
+        </div>
+      </a>
+
+      <div class="header-spacer"></div>
+
+      <div class="header-actions">
+        <a href="../../index.html#main-content" class="nav-btn nav-btn--ghost">Courses</a>
+        <a href="../../simulations.html" class="nav-btn nav-btn--ghost">Simulations</a>
+        <a href="../../ai-exam.html" class="nav-btn nav-btn--ai">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          AI Exam
+        </a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="../../index.html" class="nav-btn nav-btn--back">&#8592; Dashboard</a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <button id="admin-lock-btn" class="icon-btn" type="button" aria-label="Admin: add question" title="Admin: add question">
+          <svg id="admin-lock-icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </button>
+        <button id="admin-edit-btn" class="icon-btn" type="button" aria-label="Admin: edit questions" title="Admin: edit questions" aria-pressed="false">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="exam-main" role="main">
+    <div class="container">
+
+      <div class="exam-topbar">
+        <div class="exam-topbar-left">
+          <span class="exam-course-label">
+            <span class="badge badge-course" style="display:inline-flex;vertical-align:middle;margin-right:6px">Simulation</span>
+            ACE Certification Practice
+          </span>
+          <h1 class="exam-title" id="exam-title">ACE Simulation — Questions 21–30</h1>
+          <p style="font-size:var(--font-size-xs);color:rgba(255,255,255,0.6);margin-top:4px">gcloud configs, Pub/Sub, IAM, Storage, GKE</p>
+        </div>
+        <div class="exam-progress-wrap" aria-label="Exam progress">
+          <span class="exam-progress-text" id="progress-text">0 / 10 answered</span>
+          <div class="exam-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="exam-progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="results-panel" class="results-panel" role="region" aria-label="Exam results" aria-live="polite">
+        <div class="results-score-ring" aria-hidden="true">
+          <span class="results-score-value">--%</span>
+          <span class="results-score-label">Score</span>
+        </div>
+        <p class="results-verdict">--</p>
+        <p class="results-subtitle">--</p>
+        <div class="results-stats" role="list">
+          <div class="results-stat" role="listitem"><div class="results-stat-value" id="stat-correct">--</div><div class="results-stat-label">Correct</div></div>
+          <div class="results-stat" role="listitem"><div class="results-stat-value" id="stat-wrong">--</div><div class="results-stat-label">Wrong</div></div>
+          <div class="results-stat" role="listitem"><div class="results-stat-value" id="stat-score">--%</div><div class="results-stat-label">Final Score</div></div>
+        </div>
+        <div class="results-actions">
+          <button id="btn-retry" class="btn-retry" type="button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+            Try Again
+          </button>
+          <a href="../../index.html" class="btn-dashboard">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Back to Dashboard
+          </a>
+        </div>
+      </div>
+
+      <div id="questions-list" class="questions-list" role="list" aria-label="Exam questions"></div>
+
+      <div class="exam-submit-bar">
+        <p class="exam-answered-count" id="answered-count" role="status" aria-live="polite">
+          <strong>0</strong> of <strong>10</strong> questions answered
+        </p>
+        <button id="btn-submit" class="btn-submit" type="button" disabled aria-disabled="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          Submit Exam
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../../assets/logos/gcp-logo.png" alt="" style="height:18px;opacity:.6" />
+        ACE Certification Simulation 03 / 10
+      </div>
+      <p class="footer-copy">ACE Certification Simulations</p>
+    </div>
+  </footer>
+
+  <script src="../../js/theme.js"></script>
+  <script src="questions-data.js"></script>
+  <script src="../../js/exam.js"></script>
+  <link rel="stylesheet" href="../../css/ai-chat.css" />
+  <script src="../../js/ai-config.js"></script>
+  <script src="../../js/ai-chat.js"></script>
+
+</body>
+</html>

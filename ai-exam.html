@@ -1,0 +1,338 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-Generated GCP Practice Exam â€” unique questions every time." />
+  <title>AI Exam Generator â€” GCP Practice Exams</title>
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/exam.css" />
+
+  <script>
+    (function () {
+      var s = localStorage.getItem('gcp-exams-theme');
+      var p = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', s || p);
+    }());
+  </script>
+
+  <style>
+    /* â”€â”€ AI Exam page specific â”€â”€ */
+    .ai-exam-page { display: flex; flex-direction: column; min-height: 100vh; background: var(--bg-page); }
+
+    /* Hero */
+    .ai-hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4338ca 80%, #7c3aed 100%);
+      background-size: 300% 300%;
+      animation: hero-bg-shift 18s ease infinite;
+      padding: var(--space-16) 0 var(--space-12);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .ai-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      animation: grid-pan 40s linear infinite;
+      pointer-events: none;
+    }
+    [data-theme="light"] .ai-hero {
+      background: linear-gradient(135deg, #2e1065 0%, #4c1d95 40%, #6d28d9 80%, #7c3aed 100%);
+      background-size: 300% 300%;
+      animation: hero-bg-shift 18s ease infinite;
+    }
+    .ai-hero-orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+    }
+    .ai-hero-orb-1 { width: 500px; height: 500px; top: -200px; left: -100px; background: radial-gradient(circle, rgba(124,58,237,0.4) 0%, transparent 70%); animation: orb-float-1 12s ease-in-out infinite; }
+    .ai-hero-orb-2 { width: 400px; height: 400px; top: -100px; right: -80px;  background: radial-gradient(circle, rgba(79,70,229,0.3)  0%, transparent 70%); animation: orb-float-2 15s ease-in-out infinite; }
+
+    .ai-hero-content { position: relative; z-index: 1; }
+    .ai-hero-tag {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
+      background: rgba(167,139,250,0.2); border: 1px solid rgba(167,139,250,0.4);
+      color: #c4b5fd; font-size: var(--font-size-xs); font-weight: var(--font-weight-bold);
+      text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: var(--space-4);
+    }
+    .ai-hero-title {
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: var(--font-weight-bold);
+      color: #fff; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: var(--space-3);
+    }
+    .ai-hero-accent {
+      background: linear-gradient(90deg, #c4b5fd 0%, #a78bfa 50%, #818cf8 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: shimmer-text 4s linear infinite;
+    }
+    .ai-hero-sub { font-size: var(--font-size-md); color: rgba(255,255,255,0.65); max-width: 520px; margin: 0 auto; }
+
+    /* Config section */
+    .ai-config-section { padding: var(--space-10) 0; }
+    .ai-config-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: var(--radius-2xl); padding: var(--space-8); box-shadow: var(--card-shadow);
+    }
+    .ai-config-title {
+      font-size: var(--font-size-xl); font-weight: var(--font-weight-bold);
+      color: var(--text-primary); margin-bottom: var(--space-2);
+    }
+    .ai-config-sub { font-size: var(--font-size-sm); color: var(--text-muted); margin-bottom: var(--space-6); }
+
+    /* Controls row */
+    .ai-controls { display: flex; gap: var(--space-5); flex-wrap: wrap; margin-bottom: var(--space-6); }
+    .ai-control-group { display: flex; flex-direction: column; gap: var(--space-2); min-width: 160px; }
+    .ai-control-label { font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+    .ai-select {
+      height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-md);
+      border: 1px solid var(--border-default); background: var(--bg-input);
+      color: var(--text-primary); font-size: var(--font-size-sm); font-family: var(--font-family-base);
+      cursor: pointer; transition: border-color var(--transition-fast);
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center; padding-right: 32px;
+    }
+    .ai-select:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124,58,237,0.2); }
+
+    /* Topics */
+    .ai-topics-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+    .ai-topics-label { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--text-primary); }
+    .ai-topics-hint { font-size: var(--font-size-xs); color: var(--text-muted); }
+    .ai-topics-grid { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); }
+    .topic-chip {
+      padding: var(--space-2) var(--space-3); border-radius: var(--radius-full);
+      border: 1px solid var(--border-default); background: var(--bg-muted);
+      color: var(--text-secondary); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold);
+      cursor: pointer; transition: all var(--transition-fast); user-select: none;
+    }
+    .topic-chip:hover { border-color: #7c3aed; color: #7c3aed; }
+    .topic-chip.active { background: rgba(124,58,237,0.1); border-color: #7c3aed; color: #7c3aed; }
+    [data-theme="dark"] .topic-chip.active { color: #a78bfa; border-color: #7c3aed; background: rgba(124,58,237,0.15); }
+
+    #select-all-topics {
+      font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold);
+      color: #7c3aed; background: none; border: none; cursor: pointer;
+      padding: 0; text-decoration: underline;
+    }
+
+    /* Generate button */
+    .ai-generate-btn {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-4) var(--space-8); border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #fff; font-size: var(--font-size-base); font-weight: var(--font-weight-bold);
+      font-family: var(--font-family-base); border: none; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+    }
+    .ai-generate-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(124,58,237,0.55); }
+    .ai-generate-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-spinner {
+      display: inline-block; width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff;
+      border-radius: 50%; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Status */
+    .ai-status-msg { font-size: var(--font-size-sm); margin-top: var(--space-3); }
+    .ai-status-msg[hidden] { display: none; }
+    .ai-status-error { color: var(--color-error); }
+
+    /* Loading */
+    #ai-loading {
+      text-align: center; padding: var(--space-12);
+      color: var(--text-muted); font-size: var(--font-size-sm);
+    }
+    #ai-loading[hidden] { display: none; }
+    .ai-loading-spinner {
+      width: 40px; height: 40px; border: 3px solid var(--border-default);
+      border-top-color: #7c3aed; border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto var(--space-4);
+    }
+
+    /* Result banner */
+    .ai-result-banner {
+      display: flex; align-items: center; gap: var(--space-5);
+      padding: var(--space-5) var(--space-6); border-radius: var(--radius-xl);
+      margin-top: var(--space-6); flex-wrap: wrap;
+    }
+    .ai-result--pass { background: rgba(52,168,83,0.1); border: 1px solid rgba(52,168,83,0.3); }
+    .ai-result--fail { background: rgba(234,67,53,0.08); border: 1px solid rgba(234,67,53,0.25); }
+    .ai-result-score { font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); line-height: 1; }
+    .ai-result--pass .ai-result-score { color: var(--color-success); }
+    .ai-result--fail .ai-result-score { color: var(--color-error); }
+    .ai-result-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+    .ai-result-info strong { font-size: var(--font-size-lg); color: var(--text-primary); }
+    .ai-result-info span   { font-size: var(--font-size-sm); color: var(--text-muted); }
+
+    /* Exam area */
+    #ai-exam-container { padding-bottom: var(--space-16); }
+    #ai-exam-container[hidden] { display: none; }
+  </style>
+</head>
+
+<body class="ai-exam-page">
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="site-logo" aria-label="GCP Practice Exams — Home">
+        <!-- GCP hex icon mark -->
+        <img src="assets/logos/gcp-logo.png" alt="Google Cloud Platform" class=" hero-partner-gcp" />
+          <div class="logo-text">
+          <span class="logo-title">Associate Cloud Engineer</span>
+          <span class="logo-subtitle">Practice Exams</span>
+        </div>
+      </a>
+
+      <div class="header-divider" aria-hidden="true"></div>
+      <img src="assets/logos/sap-logo.png" alt="Google Cloud Platform" class="SAPlogo" />
+      <!-- Nav links -->
+      <!--<nav class="header-nav" aria-label="Main navigation">
+        <a href="index.html" class="header-nav-link" aria-current="page">Dashboard</a>
+        <a href="#" class="header-nav-link">Progress</a>
+        <a href="#" class="header-nav-link">About</a>
+      </nav>-->
+
+      <div class="header-spacer" aria-hidden="true"></div>
+
+      <!-- Actions -->
+            <div class="header-actions">
+        <a href="index.html#main-content" class="nav-btn nav-btn--ghost">Courses</a>
+        <a href="simulations.html" class="nav-btn nav-btn--ghost">Simulations</a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="index.html" class="nav-btn nav-btn--back">&#8592; Dashboard</a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="ai-hero">
+    <div class="ai-hero-orb ai-hero-orb-1" aria-hidden="true"></div>
+    <div class="ai-hero-orb ai-hero-orb-2" aria-hidden="true"></div>
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="container ai-hero-content">
+      <div class="ai-hero-tag">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        AI-Powered
+      </div>
+      <h1 class="ai-hero-title">
+        Generate a<br><span class="ai-hero-accent">Unique Exam</span>
+      </h1>
+      <p class="ai-hero-sub">
+        Claude AI creates brand-new ACE certification questions on the topics you choose.
+        A different exam every time, tailored to your study needs.
+      </p>
+    </div>
+  </section>
+
+  <!-- Config + Generator -->
+  <main role="main" style="flex:1;">
+    <div class="container ai-config-section">
+      <div class="ai-config-card">
+
+        <h2 class="ai-config-title">Configure Your Exam</h2>
+        <p class="ai-config-sub">Select topics, number of questions and difficulty, then let Claude generate a unique exam.</p>
+
+        <!-- Controls -->
+        <div class="ai-controls">
+          <div class="ai-control-group">
+            <span class="ai-control-label">Questions</span>
+            <select id="question-count" class="ai-select" aria-label="Number of questions">
+              <option value="5">5 questions</option>
+              <option value="10" selected>10 questions</option>
+              <option value="15">15 questions</option>
+              <option value="20">20 questions</option>
+            </select>
+          </div>
+          <div class="ai-control-group">
+            <span class="ai-control-label">Difficulty</span>
+            <select id="difficulty-select" class="ai-select" aria-label="Difficulty level">
+              <option value="mixed" selected>Mixed</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Topics -->
+        <div class="ai-topics-header">
+          <span class="ai-topics-label">Topics <span style="color:var(--color-error)">*</span></span>
+          <button id="select-all-topics" type="button">Select All</button>
+        </div>
+        <div class="ai-topics-grid" role="group" aria-label="Select exam topics">
+          <button class="topic-chip active" data-topic="Compute Engine (VMs, instance templates, managed instance groups, autoscaling, preemptible VMs)" type="button" aria-pressed="true">Compute Engine</button>
+          <button class="topic-chip active" data-topic="Google Kubernetes Engine (GKE clusters, node pools, deployments, services, DaemonSets, autoscaling)" type="button" aria-pressed="true">Kubernetes (GKE)</button>
+          <button class="topic-chip active" data-topic="Cloud Storage (storage classes, lifecycle policies, signed URLs, CORS, object metadata)" type="button" aria-pressed="true">Cloud Storage</button>
+          <button class="topic-chip active" data-topic="IAM (roles, service accounts, custom roles, OS Login, groups, principle of least privilege)" type="button" aria-pressed="true">IAM & Security</button>
+          <button class="topic-chip active" data-topic="Cloud SQL, Cloud Spanner, Cloud Bigtable, Firestore, BigQuery â€” choosing the right database" type="button" aria-pressed="true">Databases</button>
+          <button class="topic-chip active" data-topic="Networking: VPC, subnets, firewall rules, Cloud VPN, load balancers, Shared VPC, VPC peering, Private Google Access" type="button" aria-pressed="true">Networking</button>
+          <button class="topic-chip" data-topic="App Engine: Standard vs Flexible, traffic splitting, versions, deployment, scaling" type="button" aria-pressed="false">App Engine</button>
+          <button class="topic-chip" data-topic="Cloud Run and Cloud Functions: serverless, triggers, Pub/Sub integration, scaling to zero" type="button" aria-pressed="false">Cloud Run / Functions</button>
+          <button class="topic-chip" data-topic="Cloud Logging and Monitoring: log sinks, audit logs, budget alerts, Stackdriver" type="button" aria-pressed="false">Logging & Monitoring</button>
+          <button class="topic-chip" data-topic="Infrastructure as Code: Deployment Manager configuration files, preview, update; Terraform providers and modules" type="button" aria-pressed="false">IaC (DM / Terraform)</button>
+          <button class="topic-chip" data-topic="BigQuery: job roles, cost control with quotas and flat-rate, dry run, external tables, partitioning" type="button" aria-pressed="false">BigQuery</button>
+          <button class="topic-chip" data-topic="Billing: billing accounts, linking projects, budget alerts, cost consolidation across organizations" type="button" aria-pressed="false">Billing</button>
+          <button class="topic-chip" data-topic="Cloud Pub/Sub: topics, subscriptions, push vs pull, integration with Cloud Run and Cloud Functions" type="button" aria-pressed="false">Pub/Sub</button>
+          <button class="topic-chip" data-topic="AI Infrastructure: GPUs on Compute Engine, TPUs, Vertex AI deployment types (online, batch, edge)" type="button" aria-pressed="false">AI Infrastructure</button>
+          <button class="topic-chip" data-topic="GCP Organization hierarchy: organization, folders, projects, resource hierarchy, project creation" type="button" aria-pressed="false">Org Hierarchy</button>
+          <button class="topic-chip" data-topic="Container Registry, Artifact Registry, image scanning, image pull secrets, GKE integration" type="button" aria-pressed="false">Container Registry</button>
+        </div>
+
+        <!-- Generate button -->
+        <div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;">
+          <button id="ai-generate-btn" class="ai-generate-btn" type="button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Generate New Exam
+          </button>
+          <p class="ai-status-msg" id="ai-status" hidden></p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Loading state -->
+    <div class="container">
+      <div id="ai-loading" hidden>
+        <div class="ai-loading-spinner"></div>
+        <p>Claude is generating your examâ€¦</p>
+        <p style="font-size:var(--font-size-xs);margin-top:var(--space-2);color:var(--text-placeholder)">This usually takes 5â€“15 seconds</p>
+      </div>
+    </div>
+
+    <!-- Generated exam renders here -->
+    <div class="container">
+      <div id="ai-exam-container" hidden></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">GCP Practice Exams â€” AI Exam Generator</div>
+      <p class="footer-copy">Powered by Claude AI</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/ai-config.js"></script>
+  <script src="js/ai-exam.js"></script>
+
+</body>
+</html>
